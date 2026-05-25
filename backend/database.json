@@ -1,0 +1,211 @@
+{
+  "user": {
+    "id": "u1",
+    "channelName": "PlayTube Creator",
+    "email": "creator@playtube.com",
+    "subscribers": 128000,
+    "avatar": "https://i.pravatar.cc/100?img=12"
+  },
+  "videos": [
+    {
+      "title": "Dark Side of Social Media",
+      "channel": "Dhruv Rathee",
+      "description": "A documentary style explainer about social media habits.",
+      "category": "Trending",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/x6r6Y3YJxjQ/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "views": 2400000,
+      "likes": 124000,
+      "id": "1",
+      "createdAt": "2026-05-25T05:35:18.025Z",
+      "comments": [
+        {
+          "id": "c1",
+          "author": "Aarav",
+          "text": "Great video, keep uploading more.",
+          "createdAt": "2026-05-25T05:35:18.027Z"
+        }
+      ]
+    },
+    {
+      "title": "Reality of Indian Education",
+      "channel": "Dhruv Rathee",
+      "description": "Deep dive into education and learning systems.",
+      "category": "Learning",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/0e3GPea1Tyg/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/movie.mp4",
+      "views": 3100000,
+      "likes": 188000,
+      "id": "2",
+      "createdAt": "2026-05-24T05:35:18.027Z",
+      "comments": [
+        {
+          "id": "c2",
+          "author": "Aarav",
+          "text": "Great video, keep uploading more.",
+          "createdAt": "2026-05-25T05:35:18.027Z"
+        }
+      ]
+    },
+    {
+      "title": "Success Habits of Billionaires",
+      "channel": "Ankur Warikoo",
+      "description": "Short and sharp habits for better focus.",
+      "category": "Shorts",
+      "type": "short",
+      "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/movie.mp4",
+      "views": 1500000,
+      "likes": 87000,
+      "id": "3",
+      "createdAt": "2026-05-23T05:35:18.027Z",
+      "comments": [
+        {
+          "id": "c3",
+          "author": "Aarav",
+          "text": "Great video, keep uploading more.",
+          "createdAt": "2026-05-25T05:35:18.027Z"
+        }
+      ]
+    },
+    {
+      "title": "Morning Routine of Successful People",
+      "channel": "BeerBiceps",
+      "description": "Podcast highlights and motivation.",
+      "category": "Podcasts",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/jNQXAC9IVRw/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/movie.mp4",
+      "views": 2200000,
+      "likes": 94000,
+      "id": "4",
+      "createdAt": "2026-05-22T05:35:18.027Z",
+      "comments": [
+        {
+          "id": "c4",
+          "author": "Aarav",
+          "text": "Great video, keep uploading more.",
+          "createdAt": "2026-05-25T05:35:18.027Z"
+        }
+      ]
+    },
+    {
+      "title": "Live Creator Hangout",
+      "channel": "Tech Burner",
+      "description": "Live Q&A, creator tips, and audience chat.",
+      "category": "Live",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/tgbNymZ7vqY/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "views": 830000,
+      "likes": 52000,
+      "id": "seed-5",
+      "createdAt": "2026-05-21T05:40:49.263Z",
+      "comments": []
+    },
+    {
+      "title": "Life Changing Motivation",
+      "channel": "Sandeep Maheshwari",
+      "description": "Motivation and focus for students and creators.",
+      "category": "Motivation",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/e-ORhEE9VVg/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/movie.mp4",
+      "views": 8100000,
+      "likes": 410000,
+      "id": "seed-6",
+      "createdAt": "2026-05-20T05:40:49.263Z",
+      "comments": []
+    },
+    {
+      "title": "Daily News Explained",
+      "channel": "Abhi and Niyu",
+      "description": "News updates explained in simple language.",
+      "category": "News",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/aqz-KE-bpKQ/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "views": 900000,
+      "likes": 44000,
+      "id": "seed-7",
+      "createdAt": "2026-05-19T05:40:49.263Z",
+      "comments": []
+    },
+    {
+      "title": "Best AI Tools for Creators",
+      "channel": "Tech Burner",
+      "description": "Tech tools, editing apps, and creator workflow.",
+      "category": "Tech",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/3fumBcKC6RE/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/movie.mp4",
+      "views": 1200000,
+      "likes": 65000,
+      "id": "seed-8",
+      "createdAt": "2026-05-18T05:40:49.263Z",
+      "comments": []
+    },
+    {
+      "title": "Gaming Highlights Live",
+      "channel": "PlayTube Gaming",
+      "description": "Gaming clips, live matches, and esports highlights.",
+      "category": "Gaming",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/ScMzIvxBSi4/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "views": 740002,
+      "likes": 39000,
+      "id": "seed-9",
+      "createdAt": "2026-05-17T05:40:49.263Z",
+      "comments": []
+    },
+    {
+      "title": "Top Music Mix 2026",
+      "channel": "PlayTube Music",
+      "description": "Music playlist and trending artist mixes.",
+      "category": "Music",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/kJQP7kiw5Fk/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/movie.mp4",
+      "views": 5100000,
+      "likes": 280000,
+      "id": "seed-10",
+      "createdAt": "2026-05-16T05:40:49.263Z",
+      "comments": []
+    },
+    {
+      "title": "Finance Basics for Beginners",
+      "channel": "Finance With Sharan",
+      "description": "Finance, saving, money psychology, and investing basics.",
+      "category": "Finance",
+      "type": "video",
+      "thumbnail": "https://img.youtube.com/vi/M7lc1UVf-VE/maxresdefault.jpg",
+      "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "views": 1800000,
+      "likes": 99000,
+      "id": "seed-11",
+      "createdAt": "2026-05-15T05:40:49.263Z",
+      "comments": []
+    }
+  ],
+  "subscriptions": [
+    "Dhruv Rathee",
+    "BeerBiceps"
+  ],
+  "notifications": [
+    {
+      "id": "n1779688103335",
+      "title": "Channel updated",
+      "text": "PlayTube Creator is ready to publish videos.",
+      "read": false
+    },
+    {
+      "id": "n1",
+      "title": "Welcome to PlayTube Studio",
+      "text": "Your local YouTube-like backend is running.",
+      "read": false
+    }
+  ]
+}

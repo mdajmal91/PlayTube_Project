@@ -1,286 +1,151 @@
+import { Fragment, useState } from "react";
+import {
+  FaChartLine,
+  FaBookmark,
+  FaClock,
+  FaCompass,
+  FaFire,
+  FaGamepad,
+  FaHeart,
+  FaHistory,
+  FaHome,
+  FaMusic,
+  FaNewspaper,
+  FaPlayCircle,
+  FaUsers,
+} from "react-icons/fa";
+import { MdSubscriptions } from "react-icons/md";
+import { SiYoutubeshorts } from "react-icons/si";
 
+const menuGroups = [
+  {
+    title: "Feed",
+    items: [
+      { label: "Home", icon: <FaHome />, active: true },
+      { label: "Shorts", icon: <SiYoutubeshorts /> },
+      { label: "Subscriptions", icon: <MdSubscriptions /> },
+      { label: "Explore", icon: <FaCompass /> },
+      { label: "Analytics", icon: <FaChartLine /> },
+    ],
+  },
+  {
+    title: "Library",
+    items: [
+      { label: "History", icon: <FaHistory /> },
+      { label: "Playlists", icon: <FaBookmark /> },
+      { label: "Watch Later", icon: <FaClock /> },
+      { label: "Liked Videos", icon: <FaHeart /> },
+    ],
+  },
+  {
+    title: "Discover",
+    items: [
+      { label: "Trending", icon: <FaFire /> },
+      { label: "Music", icon: <FaMusic /> },
+      { label: "Gaming", icon: <FaGamepad /> },
+      { label: "News", icon: <FaNewspaper /> },
+    ],
+  },
+];
 
-import React from "react";
+const iconOptions = {
+  Home: ["Recommended", "Latest uploads", "Continue watching"],
+  Shorts: ["Trending shorts", "Following", "Saved shorts"],
+  Subscriptions: ["All creators", "Live channels", "New videos"],
+  Explore: ["Popular today", "Creators near you", "Top categories"],
+  Analytics: ["Views report", "Watch time", "Audience growth"],
+  History: ["Today", "This week", "Clear history"],
+  Playlists: ["Saved playlists", "Create playlist", "Liked collections"],
+  "Watch Later": ["Recent saves", "Long videos", "Remove watched"],
+  "Liked Videos": ["Most liked", "Private likes", "Recently liked"],
+  Trending: ["India trending", "Global trending", "Breaking now"],
+  Music: ["New releases", "Live music", "Top artists"],
+  Gaming: ["Live games", "Esports", "Game reviews"],
+  News: ["Top news", "Tech news", "World updates"],
+};
+
+const creators = [
+  "Dhruv Rathee",
+  "BeerBiceps",
+  "Tech Burner",
+  "Josh Talks",
+];
 
 const Sidebar = () => {
+  const [activeItem, setActiveItem] = useState("Home");
 
   return (
-
-    <div
-      style={{
-        width: "230px",
-        height: "calc(100vh - 65px)",
-        background: "#0f0f0f",
-        color: "white",
-        padding: "15px 10px",
-        boxSizing: "border-box",
-        overflowY: "auto",
-        borderRight: "1px solid #222",
-        position: "sticky",
-        top: "65px",
-      }}
-    >
-
-      {/* TOP MENU */}
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-        }}
-      >
-
-        {/* Home */}
-
-        <div style={menuStyle}>
-          <span>🏠</span>
-          <p style={textStyle}>Home</p>
+    <aside className="sidebar">
+      <div className="sidebar-spotlight">
+        <FaPlayCircle />
+        <div>
+          <strong>Live Now</strong>
+          <span>42 creators streaming</span>
         </div>
-
-        {/* Shorts */}
-
-        <div style={menuStyle}>
-          <span>🎬</span>
-          <p style={textStyle}>Shorts</p>
-        </div>
-
-        {/* Subscription */}
-
-        <div style={menuStyle}>
-          <span>📺</span>
-          <p style={textStyle}>Subscriptions</p>
-        </div>
-
       </div>
 
-      {/* Divider */}
+      {menuGroups.map((group) => (
+        <section className="side-section" key={group.title}>
+          <h3>{group.title}</h3>
+          {group.items.map((item) => (
+            <Fragment key={item.label}>
+              <button
+                type="button"
+                className={`side-item ${
+                  activeItem === item.label ? "active" : ""
+                }`}
+                onClick={() => setActiveItem(item.label)}
+              >
+                <span className="side-icon">{item.icon}</span>
+                <span>{item.label}</span>
+              </button>
+              {activeItem === item.label && (
+                <div className="side-options">
+                  {(
+                    iconOptions[item.label] || ["Open", "View all", "Manage"]
+                  ).map((option) => (
+                    <button type="button" key={option}>
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </Fragment>
+          ))}
+        </section>
+      ))}
 
-      <hr
-        style={{
-          border: "1px solid #222",
-          margin: "18px 0",
-        }}
-      />
+      <section className="side-section">
+        <h3>Creators</h3>
+        {creators.map((creator, index) => (
+          <Fragment key={creator}>
+            <button
+              type="button"
+              className={`side-item creator-item ${
+                activeItem === creator ? "active" : ""
+              }`}
+              onClick={() => setActiveItem(creator)}
+            >
+              <img src={`https://i.pravatar.cc/60?img=${index + 1}`} alt="" />
+              <span>{creator}</span>
+            </button>
+            {activeItem === creator && (
+              <div className="side-options">
+                <button type="button">Latest videos</button>
+                <button type="button">Channel profile</button>
+                <button type="button">Notifications</button>
+              </div>
+            )}
+          </Fragment>
+        ))}
+      </section>
 
-      {/* YOU SECTION */}
-
-      <h3
-        style={{
-          fontSize: "16px",
-          marginBottom: "15px",
-          paddingLeft: "10px",
-        }}
-      >
-        You
-      </h3>
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-        }}
-      >
-
-        {/* History */}
-
-        <div style={menuStyle}>
-          <span>🕘</span>
-          <p style={textStyle}>History</p>
-        </div>
-
-        {/* Playlist */}
-
-        <div style={menuStyle}>
-          <span>📂</span>
-          <p style={textStyle}>Playlists</p>
-        </div>
-
-        {/* Videos */}
-
-        <div style={menuStyle}>
-          <span>🎥</span>
-          <p style={textStyle}>Your Videos</p>
-        </div>
-
-        {/* Watch Later */}
-
-        <div style={menuStyle}>
-          <span>⏰</span>
-          <p style={textStyle}>Watch Later</p>
-        </div>
-
-        {/* Liked */}
-
-        <div style={menuStyle}>
-          <span>👍</span>
-          <p style={textStyle}>Liked Videos</p>
-        </div>
-
+      <div className="sidebar-footer">
+        <FaUsers />
+        <span>Social mode on</span>
       </div>
-
-      {/* Divider */}
-
-      <hr
-        style={{
-          border: "1px solid #222",
-          margin: "18px 0",
-        }}
-      />
-
-      {/* SUBSCRIPTIONS */}
-
-      <h3
-        style={{
-          fontSize: "16px",
-          marginBottom: "15px",
-          paddingLeft: "10px",
-        }}
-      >
-        Subscriptions
-      </h3>
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-        }}
-      >
-
-        <div style={menuStyle}>
-          <img
-            src="https://i.pravatar.cc/30?img=1"
-            alt=""
-            style={profileStyle}
-          />
-          <p style={textStyle}>
-            Dhruv Rathee
-          </p>
-        </div>
-
-        <div style={menuStyle}>
-          <img
-            src="https://i.pravatar.cc/30?img=2"
-            alt=""
-            style={profileStyle}
-          />
-          <p style={textStyle}>
-            BeerBiceps
-          </p>
-        </div>
-
-        <div style={menuStyle}>
-          <img
-            src="https://i.pravatar.cc/30?img=3"
-            alt=""
-            style={profileStyle}
-          />
-          <p style={textStyle}>
-            Sandeep Maheshwari
-          </p>
-        </div>
-
-        <div style={menuStyle}>
-          <img
-            src="https://i.pravatar.cc/30?img=4"
-            alt=""
-            style={profileStyle}
-          />
-          <p style={textStyle}>
-            Tech Burner
-          </p>
-        </div>
-
-      </div>
-
-      {/* Divider */}
-
-      <hr
-        style={{
-          border: "1px solid #222",
-          margin: "18px 0",
-        }}
-      />
-
-      {/* EXPLORE */}
-
-      <h3
-        style={{
-          fontSize: "16px",
-          marginBottom: "15px",
-          paddingLeft: "10px",
-        }}
-      >
-        Explore
-      </h3>
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-        }}
-      >
-
-        <div style={menuStyle}>
-          <span>🔥</span>
-          <p style={textStyle}>Trending</p>
-        </div>
-
-        <div style={menuStyle}>
-          <span>🎵</span>
-          <p style={textStyle}>Music</p>
-        </div>
-
-        <div style={menuStyle}>
-          <span>🎮</span>
-          <p style={textStyle}>Gaming</p>
-        </div>
-
-        <div style={menuStyle}>
-          <span>📰</span>
-          <p style={textStyle}>News</p>
-        </div>
-
-        <div style={menuStyle}>
-          <span>🏆</span>
-          <p style={textStyle}>Sports</p>
-        </div>
-
-      </div>
-
-    </div>
-
+    </aside>
   );
-};
-
-/* MENU STYLE */
-
-const menuStyle = {
-  display: "flex",
-  alignItems: "center",
-  gap: "15px",
-  padding: "10px",
-  borderRadius: "10px",
-  cursor: "pointer",
-  transition: "0.3s",
-};
-
-/* TEXT STYLE */
-
-const textStyle = {
-  margin: 0,
-  fontSize: "15px",
-};
-
-/* PROFILE STYLE */
-
-const profileStyle = {
-  width: "30px",
-  height: "30px",
-  borderRadius: "50%",
 };
 
 export default Sidebar;

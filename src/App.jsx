@@ -1,7 +1,5 @@
 // src/App.jsx
 
-import React from "react";
-
 import {
   BrowserRouter,
   Routes,
@@ -10,8 +8,6 @@ import {
 
 import Home from "./pages/Home";
 import Video from "./pages/Video";
-
-import MobileBottomNav from "./components/MobileBottomNav";
 
 function App() {
 
@@ -32,10 +28,6 @@ function App() {
         />
 
       </Routes>
-
-
-
-      <MobileBottomNav />
 
     </BrowserRouter>
 
