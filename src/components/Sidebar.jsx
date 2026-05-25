@@ -13,6 +13,7 @@ import {
   FaNewspaper,
   FaPlayCircle,
   FaUsers,
+  FaVideo,
 } from "react-icons/fa";
 import { MdSubscriptions } from "react-icons/md";
 import { SiYoutubeshorts } from "react-icons/si";
@@ -25,6 +26,7 @@ const menuGroups = [
       { label: "Shorts", icon: <SiYoutubeshorts /> },
       { label: "Subscriptions", icon: <MdSubscriptions /> },
       { label: "Explore", icon: <FaCompass /> },
+      { label: "My Videos", icon: <FaVideo /> },
       { label: "Analytics", icon: <FaChartLine /> },
     ],
   },
@@ -53,6 +55,7 @@ const iconOptions = {
   Shorts: ["Trending shorts", "Following", "Saved shorts"],
   Subscriptions: ["All creators", "Live channels", "New videos"],
   Explore: ["Popular today", "Creators near you", "Top categories"],
+  "My Videos": ["View all uploads", "Sort by views", "Sort by date"],
   Analytics: ["Views report", "Watch time", "Audience growth"],
   History: ["Today", "This week", "Clear history"],
   Playlists: ["Saved playlists", "Create playlist", "Liked collections"],

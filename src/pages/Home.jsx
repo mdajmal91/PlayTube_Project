@@ -53,9 +53,14 @@ const sectionCopy = {
     title: "Track your channel growth and audience activity.",
     label: "Growth",
   },
+  "My Videos": {
+    kicker: "My Uploads",
+    title: "Manage and track your uploaded videos.",
+    label: "My videos",
+  },
 };
 
-const Home = () => {
+const Home = ({ user, onLogout }) => {
   const [activeSection, setActiveSection] = useState("Home");
   const [activeCategory, setActiveCategory] = useState("For You");
   const [searchQuery, setSearchQuery] = useState("");
@@ -98,7 +103,18 @@ const Home = () => {
       ]);
 
       setMe(profile);
-      setVideos(nextVideos);
+
+      // Filter videos if viewing "My Videos"
+      let filteredVideos = nextVideos;
+      if (activeSection === "My Videos") {
+        filteredVideos = nextVideos.filter(
+          (video) =>
+            video.uploaderEmail === user?.email ||
+            video.channel === user?.channelName
+        );
+      }
+
+      setVideos(filteredVideos);
     } catch (loadError) {
       setError(`${loadError.message}. Start backend with npm run server.`);
     } finally {
@@ -135,6 +151,8 @@ const Home = () => {
         onProfileUpdate={handleProfileUpdate}
         onNavigate={handleNavigate}
         onSearch={setSearchQuery}
+        user={user}
+        onLogout={onLogout}
       />
 
       <main className="home-page">
@@ -213,7 +231,11 @@ const Home = () => {
       </main>
 
       {uploadOpen && (
-        <UploadModal onClose={() => setUploadOpen(false)} onUploaded={handleUpload} />
+        <UploadModal
+          onClose={() => setUploadOpen(false)}
+          onUploaded={handleUpload}
+          user={user}
+        />
       )}
 
       <MobileBottomNav

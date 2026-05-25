@@ -11,7 +11,7 @@ import {
   toggleSubscription,
 } from "../lib/api";
 
-const Video = () => {
+const Video = ({ user, onLogout }) => {
   const { id } = useParams();
   const [video, setVideo] = useState(null);
   const [related, setRelated] = useState([]);

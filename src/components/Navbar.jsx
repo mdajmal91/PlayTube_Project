@@ -45,92 +45,105 @@ const initialNotifications = [
   },
 ];
 
-const Navbar = ({ activeSection = "Home", onCreate, onNavigate, onSearch }) => {
+const Navbar = ({ activeSection = "Home", onCreate, onNavigate, onSearch, user, onLogout }) => {
   const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState(initialNotifications);
   const [isListening, setIsListening] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState("");
-  const [audioUrl, setAudioUrl] = useState("");
-  const [permissionBlocked, setPermissionBlocked] = useState(false);
-  const recorderRef = useRef(null);
-  const streamRef = useRef(null);
-  const chunksRef = useRef([]);
+  const recognitionRef = useRef(null);
+  const avatarInputRef = useRef(null);
 
-  const stopVoiceRecording = () => {
-    recorderRef.current?.stop();
-  };
+  const startSpeechRecognition = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    
+    if (!SpeechRecognition) {
+      setVoiceMessage("Speech recognition is not supported in this browser.");
+      return;
+    }
 
-  const startVoiceRecording = async () => {
     if (isListening) {
-      stopVoiceRecording();
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      setVoiceMessage("");
       return;
     }
 
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      setVoiceMessage("Voice recording is not supported in this browser.");
-      return;
-    }
+    const recognition = new SpeechRecognition();
+    recognitionRef.current = recognition;
 
-    if (!window.isSecureContext) {
-      setPermissionBlocked(true);
-      setVoiceMessage("Open this app on localhost or HTTPS to use microphone.");
-      return;
-    }
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.language = "en-US";
 
-    try {
-      setPermissionBlocked(false);
+    recognition.onstart = () => {
+      setIsListening(true);
+      setVoiceMessage("Listening... speak now");
+    };
 
-      if (audioUrl) {
-        URL.revokeObjectURL(audioUrl);
-        setAudioUrl("");
+    recognition.onresult = (event) => {
+      let interimTranscript = "";
+      let finalTranscript = "";
+
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+
+        if (event.results[i].isFinal) {
+          finalTranscript += transcript + " ";
+        } else {
+          interimTranscript += transcript;
+        }
       }
 
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
+      if (finalTranscript) {
+        const result = finalTranscript.trim();
+        setSearch(result);
+        onSearch?.(result);
+        setVoiceMessage("Search result: " + result);
+      } else if (interimTranscript) {
+        setVoiceMessage("Listening... " + interimTranscript);
+      }
+    };
 
-      chunksRef.current = [];
-      streamRef.current = stream;
-      recorderRef.current = recorder;
-
-      recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          chunksRef.current.push(event.data);
-        }
-      };
-
-      recorder.onstop = () => {
-        const audioBlob = new Blob(chunksRef.current, {
-          type: recorder.mimeType || "audio/webm",
-        });
-        const nextAudioUrl = URL.createObjectURL(audioBlob);
-
-        setAudioUrl(nextAudioUrl);
-        setVoiceMessage("Recording saved. You can play it now.");
-        setIsListening(false);
-        streamRef.current?.getTracks().forEach((track) => track.stop());
-        streamRef.current = null;
-        recorderRef.current = null;
-      };
-
-      recorder.start();
-      setIsListening(true);
-      setVoiceMessage("Recording... click mic again to stop.");
-    } catch (error) {
-      const blocked =
-        error?.name === "NotAllowedError" ||
-        error?.name === "SecurityError" ||
-        error?.name === "PermissionDeniedError";
-
-      setPermissionBlocked(blocked);
-      setVoiceMessage(
-        blocked
-          ? "Microphone permission is blocked. Allow mic access in browser settings, then try again."
-          : "Microphone could not start. Check your mic and try again."
-      );
+    recognition.onerror = (event) => {
       setIsListening(false);
-    }
+      const errorMessages = {
+        "no-speech": "No speech detected. Please try again.",
+        "network": "Network error. Check your connection.",
+        "not-allowed": "Microphone permission denied.",
+      };
+      setVoiceMessage(errorMessages[event.error] || `Error: ${event.error}`);
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+      if (voiceMessage === "Listening... speak now") {
+        setVoiceMessage("");
+      }
+    };
+
+    recognition.start();
+  };
+
+  const handleAvatarChange = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const avatarData = e.target?.result;
+      
+      // Update localStorage with new avatar
+      const savedUser = JSON.parse(localStorage.getItem("playtube_user"));
+      const updatedUser = { ...savedUser, avatar: avatarData };
+      localStorage.setItem("playtube_user", JSON.stringify(updatedUser));
+      
+      // Update would need to be passed via callback or context
+      window.location.reload();
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSearch = () => {
@@ -219,21 +232,16 @@ const Navbar = ({ activeSection = "Home", onCreate, onNavigate, onSearch }) => {
         <div className="voice-wrap">
           <button
             className={`mic-btn ${isListening ? "listening" : ""}`}
-            onClick={startVoiceRecording}
-            aria-label={isListening ? "Stop recording" : "Start voice recording"}
+            onClick={startSpeechRecognition}
+            aria-label={isListening ? "Stop listening" : "Start voice search"}
             type="button"
+            title={isListening ? "Listening..." : "Click to search by voice"}
           >
             <FaMicrophone />
           </button>
-          {(voiceMessage || audioUrl) && (
+          {voiceMessage && (
             <div className="voice-message">
-              {voiceMessage && <span>{voiceMessage}</span>}
-              {permissionBlocked && (
-                <button type="button" onClick={startVoiceRecording}>
-                  Try again
-                </button>
-              )}
-              {audioUrl && <audio controls src={audioUrl} />}
+              <span>{voiceMessage}</span>
             </div>
           )}
         </div>
@@ -311,7 +319,73 @@ const Navbar = ({ activeSection = "Home", onCreate, onNavigate, onSearch }) => {
             </div>
           )}
         </div>
-        <img src="https://i.pravatar.cc/80?img=12" alt="profile" className="profile-img" />
+
+        <div className="profile-wrap">
+          <button
+            className={`profile-btn ${profileOpen ? "active" : ""}`}
+            onClick={() => setProfileOpen((open) => !open)}
+            type="button"
+            aria-expanded={profileOpen}
+            title="Profile menu"
+          >
+            <img
+              src={user?.avatar || "https://i.pravatar.cc/80?img=12"}
+              alt="profile"
+              className="profile-img"
+            />
+          </button>
+
+          {profileOpen && (
+            <div className="profile-menu">
+              <div className="profile-info">
+                <label className="profile-avatar-label">
+                  <img
+                    src={user?.avatar || "https://i.pravatar.cc/100?img=12"}
+                    alt="profile"
+                    className="profile-avatar"
+                  />
+                  <span className="avatar-edit-badge">📷</span>
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleAvatarChange}
+                    style={{ display: "none" }}
+                  />
+                </label>
+                <div>
+                  <strong>{user?.channelName || "My Channel"}</strong>
+                  <small>{user?.email}</small>
+                </div>
+              </div>
+
+              <div className="profile-divider" />
+
+              <button
+                type="button"
+                className="profile-menu-item"
+                onClick={() => {
+                  avatarInputRef.current?.click();
+                }}
+              >
+                📸 Change Profile Picture
+              </button>
+
+              <div className="profile-divider" />
+
+              <button
+                type="button"
+                className="profile-logout"
+                onClick={() => {
+                  setProfileOpen(false);
+                  onLogout?.();
+                }}
+              >
+                Sign Out
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
